@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="christmas">
   <head>
+    <%!-- data-theme="christmas" above turns on the holiday look. Remove it to go back. --%>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
@@ -31,6 +32,7 @@
     </script>
   </head>
   <body>
+    <CodenamesWeb.Christmas.snowfall />
     {@inner_content}
   </body>
 </html>
