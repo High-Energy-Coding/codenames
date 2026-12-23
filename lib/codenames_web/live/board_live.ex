@@ -170,7 +170,7 @@ defmodule CodenamesWeb.BoardLive do
           </div>
         </div>
 
-        <div class="flex items-center gap-3 sm:gap-5 text-3xl sm:text-5xl lg:text-7xl font-black tabular-nums">
+        <div class="flex items-center gap-3 sm:gap-5 xmas:max-sm:gap-0.5 text-3xl sm:text-5xl lg:text-7xl font-black tabular-nums">
           <div class={["ornament ornament-red text-red-700", turn?(@game, :red) && "ornament-active"]}>
             {Game.remaining(@game, :red)}
           </div>

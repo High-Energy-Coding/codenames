@@ -322,7 +322,6 @@ Farm
 Feather
 Fence
 Ferry
-Fiddle
 Field
 Fig
 Fighter
@@ -566,7 +565,6 @@ Mine
 Mint
 Mirror
 Missile
-Mist
 Mitten
 Model
 Mole
@@ -827,7 +825,6 @@ Skeleton
 Ski
 Skunk
 Skyscraper
-Sled
 Sleigh
 Slide
 Slip
@@ -843,7 +840,6 @@ Snowman
 Soap
 Sock
 Soda
-Sofa
 Soldier
 Soul
 Sound
@@ -877,7 +873,6 @@ Steam
 Stick
 Stock
 Stocking
-Stone
 Storm
 Stove
 Straw
@@ -935,7 +930,6 @@ Tongue
 Tooth
 Torch
 Tornado
-Tortoise
 Towel
 Tower
 Toy
