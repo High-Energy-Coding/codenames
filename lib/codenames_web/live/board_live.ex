@@ -2,6 +2,7 @@ defmodule CodenamesWeb.BoardLive do
   use CodenamesWeb, :live_view
 
   alias Codenames.{Game, Games}
+  alias CodenamesWeb.Christmas
 
   @impl true
   def mount(%{"code" => code}, _session, socket) do
@@ -124,20 +125,26 @@ defmodule CodenamesWeb.BoardLive do
     <Layouts.flash_group flash={@flash} />
 
     <div class={[
-      "h-dvh w-screen overflow-hidden bg-stone-100 dark:bg-stone-900 flex flex-col p-3 sm:p-4 lg:p-6 gap-3 sm:gap-4 lg:gap-5",
-      "ring-[10px] ring-inset transition-[box-shadow] duration-300",
+      "relative h-dvh w-screen overflow-hidden bg-stone-100 dark:bg-stone-900 xmas:bg-transparent flex flex-col p-3 sm:p-4 lg:p-6 gap-3 sm:gap-4 lg:gap-5",
+      "ring-[10px] ring-inset xmas:ring-0 transition-[box-shadow] duration-300",
       !@game.winner && @game.current_turn == :red && "ring-red-700 cursor-red",
       !@game.winner && @game.current_turn == :blue && "ring-blue-800 cursor-blue",
       @game.winner == :red && "ring-red-700/35",
       @game.winner == :blue && "ring-blue-800/35"
     ]}>
+      <div class={[
+        "candy-frame hidden xmas:block",
+        candy_class(@game.winner || @game.current_turn),
+        @game.winner && "opacity-60"
+      ]}>
+      </div>
       <div class="flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 sm:gap-5">
           <div class="leading-none">
-            <div class="text-[10px] sm:text-xs font-medium uppercase tracking-[0.25em] text-stone-400 dark:text-stone-500 mb-1">
+            <div class="text-[10px] sm:text-xs font-medium uppercase tracking-[0.25em] text-stone-400 dark:text-stone-500 xmas:text-base-content/75 mb-1">
               room code
             </div>
-            <div class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-[0.3em] text-stone-700 dark:text-stone-300">
+            <div class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-[0.3em] text-stone-700 dark:text-stone-300 xmas:text-base-content">
               {@code}
             </div>
           </div>
@@ -163,10 +170,17 @@ defmodule CodenamesWeb.BoardLive do
           </div>
         </div>
 
-        <div class="flex items-center gap-3 sm:gap-5 text-3xl sm:text-5xl lg:text-7xl font-black tabular-nums">
-          <div class="text-red-700">{Game.remaining(@game, :red)}</div>
-          <div class="text-stone-400 text-xl sm:text-3xl">·</div>
-          <div class="text-blue-800">{Game.remaining(@game, :blue)}</div>
+        <div class="flex items-center gap-3 sm:gap-5 xmas:max-sm:gap-0.5 text-3xl sm:text-5xl lg:text-7xl font-black tabular-nums">
+          <div class={["ornament ornament-red text-red-700", turn?(@game, :red) && "ornament-active"]}>
+            {Game.remaining(@game, :red)}
+          </div>
+          <div class="text-stone-400 text-xl sm:text-3xl xmas:hidden">·</div>
+          <div class={[
+            "ornament ornament-blue text-blue-800",
+            turn?(@game, :blue) && "ornament-active"
+          ]}>
+            {Game.remaining(@game, :blue)}
+          </div>
         </div>
 
         <div class="flex gap-2">
@@ -276,7 +290,8 @@ defmodule CodenamesWeb.BoardLive do
         @game.winning_reason == :assassin && "winner-overlay-delayed"
       ]}
     >
-      <div class="winner-content text-center space-y-6">
+      <Christmas.candy_cane_shower class={cane_color(@game.winner)} />
+      <div class="winner-content relative text-center space-y-6">
         <div class="text-7xl sm:text-8xl lg:text-9xl font-black text-white drop-shadow-2xl uppercase tracking-tight">
           {to_string(@game.winner)} wins
         </div>
@@ -308,6 +323,14 @@ defmodule CodenamesWeb.BoardLive do
 
   defp team_pill_class(:red), do: "bg-red-700 text-white"
   defp team_pill_class(:blue), do: "bg-blue-800 text-white"
+
+  defp turn?(game, team), do: game.winner == nil and game.current_turn == team
+
+  defp candy_class(:red), do: "candy-red"
+  defp candy_class(:blue), do: "candy-blue"
+
+  defp cane_color(:red), do: "text-red-600"
+  defp cane_color(:blue), do: "text-blue-600"
 
   defp opposing_team(:red), do: "blue"
   defp opposing_team(:blue), do: "red"

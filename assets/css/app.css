@@ -2,6 +2,7 @@
    https://tailwindcss.com/docs/configuration */
 
 @import "tailwindcss" source(none);
+@import "./christmas.css";
 @source "../css";
 @source "../js";
 @source "../../lib/codenames_web";
@@ -81,6 +82,43 @@
   --color-warning-content: oklch(98% 0.022 95.277);
   --color-error: oklch(58% 0.253 17.585);
   --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Must stay below "dark": that theme also targets :root for visitors whose
+   device is in dark mode, so whichever comes last wins. */
+@plugin "../vendor/daisyui-theme" {
+  name: "christmas";
+  default: false;
+  prefersdark: false;
+  color-scheme: "dark";
+  --color-base-100: #12382c;
+  --color-base-200: #0f3026;
+  --color-base-300: #0b261e;
+  --color-base-content: #f3f8f4;
+  --color-primary: #c3202b;
+  --color-primary-content: #fffdf8;
+  --color-secondary: #f4ead4;
+  --color-secondary-content: #12382c;
+  --color-accent: #e9bd55;
+  --color-accent-content: #2c2005;
+  --color-neutral: #f4ead4;
+  --color-neutral-content: #12382c;
+  --color-info: #a9d3ea;
+  --color-info-content: #0c2a3a;
+  --color-success: #8fd6a8;
+  --color-success-content: #0b2b18;
+  --color-warning: #f0c768;
+  --color-warning-content: #2c2005;
+  --color-error: #ffb9ad;
+  --color-error-content: #43100a;
   --radius-selector: 0.25rem;
   --radius-field: 0.25rem;
   --radius-box: 0.5rem;

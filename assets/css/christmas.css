@@ -1,0 +1,226 @@
+/* ---- Christmas theme ----
+   Active only while <html data-theme="christmas"> is set in root.html.heex.
+   Remove that attribute after the holidays and the regular look comes back.
+   Button and input colors are the "christmas" daisyUI theme in app.css. */
+
+/* Screens tall enough to show the yard on the home page. */
+@custom-variant tall (@media (min-height: 641px));
+@custom-variant xmas (&:where([data-theme=christmas], [data-theme=christmas] *));
+
+[data-theme=christmas] {
+  --candy-red: #c3202b;
+  --candy-blue: #1f47c4;
+  --candy-white: #fffdf8;
+  --card-paper: #f4ead4;
+  --brass: #e9bd55;
+  background-image: radial-gradient(ellipse 90% 70% at 50% 0%, #1f5d47, #12382c 60%, #0b261e);
+}
+
+/* Snowfall — sits behind every screen. Transform-only so a TV browser can
+   hand the whole thing to the compositor. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flake {
+  position: absolute;
+  top: -40px;
+  color: #fff;
+  animation: snow-fall var(--fall) linear var(--fall-delay) infinite;
+}
+.flake-shape {
+  display: block;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  animation: snow-sway calc(var(--fall) / 3) ease-in-out var(--fall-delay) infinite alternate;
+}
+.flake-dot {
+  border-radius: 50%;
+  background: currentColor;
+}
+@keyframes snow-fall {
+  to { transform: translate3d(0, calc(100vh + 80px), 0); }
+}
+@keyframes snow-sway {
+  from { transform: translateX(calc(var(--sway) * -1)) rotate(-50deg); }
+  to   { transform: translateX(var(--sway)) rotate(50deg); }
+}
+
+/* Candy-cane stripes, shared by the board frame and the spymaster strip.
+   The color is always the team whose turn it is. */
+@property --candy-shift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.candy-red  { --candy: var(--candy-red); }
+.candy-blue { --candy: var(--candy-blue); }
+
+.candy-frame {
+  --frame: 10;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  border: calc(var(--frame) * 1px) solid var(--candy);
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--candy) var(--candy-shift) calc(var(--candy-shift) + 22px),
+      var(--candy-white) calc(var(--candy-shift) + 22px) calc(var(--candy-shift) + 34px)
+    ) var(--frame);
+}
+@media (min-width: 40rem) { .candy-frame { --frame: 12; } }
+@media (min-width: 64rem) { .candy-frame { --frame: 16; } }
+
+.candy-strip {
+  height: 8px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--candy) 0 12px,
+    var(--candy-white) 12px 19px
+  );
+}
+
+/* Home title, cut from candy cane. */
+[data-theme=christmas] .candy-title {
+  color: transparent;
+  background: repeating-linear-gradient(
+    -55deg,
+    #e5323d 0 0.17em,
+    var(--candy-white) 0.17em 0.3em
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 0 #0b261e);
+}
+
+/* Remaining-card counts hang from the frame as ornaments. */
+[data-theme=christmas] .ornament {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.42em;
+  height: 1.42em;
+  font-size: 0.82em;
+  line-height: 1;
+  border-radius: 50%;
+  color: #fff;
+  transform-origin: 50% -1.2em;
+}
+[data-theme=christmas] .ornament-red {
+  background: radial-gradient(circle at 32% 26%, #f0757b, #c3202b 38%, #7f1019);
+}
+[data-theme=christmas] .ornament-blue {
+  background: radial-gradient(circle at 32% 26%, #7d9bf5, #1f47c4 38%, #122a7c);
+}
+[data-theme=christmas] .ornament::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 0.06em);
+  left: calc(50% - 0.2em);
+  width: 0.4em;
+  height: 0.16em;
+  border-radius: 0.06em;
+  background: var(--brass);
+}
+[data-theme=christmas] .ornament::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 0.08em);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 4rem;
+  background: var(--brass);
+}
+
+/* Word cards — cream gift tags with a little snow settled on top. The snow
+   belongs to the front face, so flipping a card clears it. */
+[data-theme=christmas] .card-front {
+  background-color: var(--card-paper);
+}
+[data-theme=christmas] .card-front::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -2px;
+  right: -2px;
+  height: clamp(12px, 17%, 30px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 34' preserveAspectRatio='none'%3E%3Cpath id='s' transform='translate(0 4)' fill='%23a9c3cf' d='M0 12C2 3 14 3 34 5 60 0 84 6 104 3 130 0 156 5 172 3 188 1 198 4 200 12V17C196 25 188 25 183 18 176 13 170 15 165 20 160 29 150 28 146 19 136 12 122 13 114 17 108 24 98 23 94 17 82 12 70 13 62 18 58 28 48 30 43 20 36 13 28 14 22 18 16 27 6 26 2 19L0 15Z'/%3E%3Cpath fill='%23fff' d='M0 12C2 3 14 3 34 5 60 0 84 6 104 3 130 0 156 5 172 3 188 1 198 4 200 12V17C196 25 188 25 183 18 176 13 170 15 165 20 160 29 150 28 146 19 136 12 122 13 114 17 108 24 98 23 94 17 82 12 70 13 62 18 58 28 48 30 43 20 36 13 28 14 22 18 16 27 6 26 2 19L0 15Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+[data-theme=christmas] .card:nth-child(even) .card-front::before {
+  transform: scaleX(-1);
+}
+[data-theme=christmas] .card:nth-child(3n) .card-front::before {
+  height: clamp(10px, 13%, 23px);
+}
+/* A light edge keeps the darker revealed cards crisp against the evergreen. */
+[data-theme=christmas] .card-back {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
+}
+
+/* Winner moment — candy canes in the winning team's color. */
+.cane-shower {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.falling-cane {
+  position: absolute;
+  top: -130px;
+  height: var(--cane-size);
+  animation: cane-fall var(--fall) linear var(--fall-delay) infinite;
+}
+@keyframes cane-fall {
+  to { transform: translate3d(0, calc(100vh + 260px), 0) rotate(var(--spin)); }
+}
+
+/* Home screen yard */
+.snowy-yard {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: min(17vh, 190px);
+  pointer-events: none;
+}
+.yard-hill,
+.yard-drift {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.yard-hill  { height: 62%; }
+.yard-drift { height: 34%; }
+.yard-pine  { position: absolute; bottom: 14%; }
+.yard-cane  { position: absolute; bottom: 12%; height: 56%; color: var(--candy-red); }
+
+@media (max-height: 640px) {
+  .snowy-yard { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One twist of the stripes when the turn passes to the other team. Two
+     names for the same motion so that swapping the class restarts it. */
+  .candy-frame.candy-red  { animation: candy-twist-red 1s ease-out; }
+  .candy-frame.candy-blue { animation: candy-twist-blue 1s ease-out; }
+
+  [data-theme=christmas] .ornament-active {
+    animation: ornament-swing 3.6s ease-in-out infinite;
+  }
+}
+@keyframes candy-twist-red  { from { --candy-shift: -102px; } }
+@keyframes candy-twist-blue { from { --candy-shift: -102px; } }
+@keyframes ornament-swing {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Negative delays leave the paused flakes scattered down the screen. */
+  .flake, .flake-shape { animation-play-state: paused; }
+  .cane-shower { display: none; }
+}

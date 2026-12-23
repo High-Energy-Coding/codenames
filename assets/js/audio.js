@@ -4,6 +4,9 @@
 
 let ctx = null
 
+// Set by the Christmas theme in root.html.heex.
+const isChristmas = () => document.documentElement.dataset.theme === "christmas"
+
 function getCtx() {
   if (!ctx) {
     const Ctor = window.AudioContext || window.webkitAudioContext
@@ -152,7 +155,21 @@ const audio = {
       { freq: 783.99, delay: 3.0,  duration: 0.25 },
       { freq: 1318.51, delay: 3.28, duration: 0.5 },
     ]
-    melody.forEach((n) => tone({ ...n, wave: "triangle", volume: v * 0.95 }))
+    // Christmas swaps in the "Jingle Bells" chorus (1.6 – 4.8s). It resolves
+    // over the C major swell below, so the rest of the timeline is unchanged.
+    const [C, D, E, G] = [1046.5, 1174.66, 1318.51, 1567.98]
+    const jingle = [
+      [E, 0], [E, 1], [E, 2, 2],
+      [E, 4], [E, 5], [E, 6, 2],
+      [E, 8], [G, 9], [C, 10, 1.5], [D, 11.5, 0.5],
+      [E, 12, 4],
+    ].map(([freq, beat, beats = 1]) => ({
+      freq,
+      delay: 1.6 + beat * 0.2,
+      duration: beats * 0.2 + 0.1,
+    }))
+    const line = isChristmas() ? jingle : melody
+    line.forEach((n) => tone({ ...n, wave: "triangle", volume: v * 0.95 }))
 
     // Phase 3 — sustained crescendo chord underneath (3.8 – 5.5s)
     const swell = [261.63, 392.0, 523.25, 659.25, 783.99, 1046.5]

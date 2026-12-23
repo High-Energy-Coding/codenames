@@ -2,6 +2,7 @@ defmodule CodenamesWeb.HomeLive do
   use CodenamesWeb, :live_view
 
   alias Codenames.Games
+  alias CodenamesWeb.Christmas
 
   @impl true
   def mount(_params, _session, socket) do
@@ -53,11 +54,12 @@ defmodule CodenamesWeb.HomeLive do
     ~H"""
     <Layouts.flash_group flash={@flash} />
 
-    <div class="h-dvh w-screen overflow-hidden flex items-center justify-center p-6 bg-stone-100 dark:bg-stone-900">
-      <div class="w-full max-w-md space-y-8">
+    <div class="relative h-dvh w-screen overflow-hidden flex items-center justify-center p-6 bg-stone-100 dark:bg-stone-900 xmas:bg-transparent">
+      <Christmas.snowy_yard />
+      <div class="relative w-full max-w-md space-y-8 xmas:tall:pb-[10vh]">
         <div class="text-center">
-          <h1 class="text-5xl sm:text-7xl font-black tracking-tight">CODENAMES</h1>
-          <p class="mt-3 text-base-content/60 text-xs tracking-[0.3em] uppercase">
+          <h1 class="candy-title text-5xl sm:text-7xl font-black tracking-tight">CODENAMES</h1>
+          <p class="mt-3 text-base-content/60 xmas:text-base-content/85 text-xs tracking-[0.3em] uppercase">
             two teams · one assassin · don't peek
           </p>
         </div>
@@ -69,7 +71,9 @@ defmodule CodenamesWeb.HomeLive do
           New Game
         </button>
 
-        <div class="divider text-base-content/40 text-xs uppercase tracking-[0.3em]">or join</div>
+        <div class="divider text-base-content/40 xmas:text-base-content/75 text-xs uppercase tracking-[0.3em]">
+          or join
+        </div>
 
         <form phx-change="join_change" phx-submit="join_spymaster" class="space-y-3">
           <input
@@ -81,7 +85,7 @@ defmodule CodenamesWeb.HomeLive do
             autocapitalize="characters"
             spellcheck="false"
             placeholder="ABCD"
-            class="input input-bordered input-lg w-full text-center text-4xl font-bold tracking-[0.5em] uppercase h-20"
+            class="input input-bordered input-lg w-full text-center text-4xl font-bold tracking-[0.5em] uppercase h-20 xmas:bg-(--card-paper) xmas:text-stone-800"
           />
 
           <div class="grid grid-cols-2 gap-2">

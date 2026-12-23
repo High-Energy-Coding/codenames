@@ -66,13 +66,13 @@ defmodule CodenamesWeb.SpymasterLive do
     ~H"""
     <Layouts.flash_group flash={@flash} />
 
-    <div class="h-dvh w-screen overflow-hidden bg-stone-100 dark:bg-stone-900 flex flex-col p-2 sm:p-3 gap-2">
+    <div class="h-dvh w-screen overflow-hidden bg-stone-100 dark:bg-stone-900 xmas:bg-transparent flex flex-col p-2 sm:p-3 gap-2">
       <div class="flex items-center justify-between gap-2 shrink-0">
         <div class="leading-none">
-          <div class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.25em] text-stone-400 dark:text-stone-500 mb-0.5">
+          <div class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.25em] text-stone-400 dark:text-stone-500 xmas:text-base-content/75 mb-0.5">
             room code
           </div>
-          <div class="text-base sm:text-xl font-black tracking-[0.2em] text-stone-700 dark:text-stone-300">
+          <div class="text-base sm:text-xl font-black tracking-[0.2em] text-stone-700 dark:text-stone-300 xmas:text-base-content">
             {@code}
           </div>
         </div>
@@ -103,10 +103,12 @@ defmodule CodenamesWeb.SpymasterLive do
       </div>
 
       <div class="flex items-center justify-around text-xs sm:text-sm font-black shrink-0 px-2">
-        <span class="text-red-700">RED · {Game.remaining(@game, :red)}</span>
-        <span class="text-stone-500">NEUTRAL · {neutral_remaining(@game)}</span>
-        <span class="text-blue-800">BLUE · {Game.remaining(@game, :blue)}</span>
+        <span class="text-red-700 xmas:text-red-300">RED · {Game.remaining(@game, :red)}</span>
+        <span class="text-stone-500 xmas:text-amber-200">NEUTRAL · {neutral_remaining(@game)}</span>
+        <span class="text-blue-800 xmas:text-blue-300">BLUE · {Game.remaining(@game, :blue)}</span>
       </div>
+
+      <div class={["candy-strip hidden xmas:block shrink-0", candy_class(@game.current_turn)]}></div>
 
       <div class="flex-1 min-h-0 grid grid-cols-5 grid-rows-5 gap-1.5">
         <div
@@ -144,6 +146,9 @@ defmodule CodenamesWeb.SpymasterLive do
   defp card_color(:blue), do: "bg-blue-700 text-white"
   defp card_color(:neutral), do: "bg-amber-200 text-amber-900"
   defp card_color(:assassin), do: "bg-zinc-900 text-white"
+
+  defp candy_class(:red), do: "candy-red"
+  defp candy_class(:blue), do: "candy-blue"
 
   defp team_pill_class(:red), do: "bg-red-600 text-white"
   defp team_pill_class(:blue), do: "bg-blue-700 text-white"
